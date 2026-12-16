@@ -8,7 +8,10 @@
   /* ---------- Datos de contacto (único lugar del número) ---------- */
   const WHATSAPP_NUMBER = "526861621212";   // WhatsApp Business
   const TEL_EMMA = "526861174064";
-  const TEL_OFICINA = "526863365055";       // confirmar con el cliente antes de publicar
+  const TEL_OFICINA = "526863365055";       // la cliente lo mandó en el chat (16/12/2026)
+  const TEL_DENNIS = "526861679955";        // Promotora Dennis G
+  const TEL_FRANCISCO = "526861123210";     // Francisco Mendiola
+  const TEL_VALLE = "526866500201";         // Oficina Valle · Luis Galindo
   const BASE_MSG = "Hola, vi su página y quiero información de equipos a crédito sin enganche.";
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -34,7 +37,7 @@
       const l = $('[data-wa-line]'); if (l) l.hidden = true;
     }
     $$('[data-tel]').forEach((a) => {
-      const n = a.dataset.tel === 'emma' ? TEL_EMMA : TEL_OFICINA;
+      const n = { emma: TEL_EMMA, oficina: TEL_OFICINA, dennis: TEL_DENNIS, francisco: TEL_FRANCISCO, valle: TEL_VALLE }[a.dataset.tel];
       if (!n) { a.hidden = true; return; }
       a.href = 'tel:+' + n;
     });
