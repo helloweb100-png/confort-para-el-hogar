@@ -9,9 +9,12 @@
   const WHATSAPP_NUMBER = "526861621212";   // WhatsApp Business
   const TEL_EMMA = "526861174064";
   const TEL_OFICINA = "526863365055";       // la cliente lo mandó en el chat (16/12/2026)
-  const TEL_DENNIS = "526861679955";        // Promotora Dennis G
-  const TEL_FRANCISCO = "526861123210";     // Francisco Mendiola
-  const TEL_VALLE = "526866500201";         // Oficina Valle · Luis Galindo
+  // Compañeros: sus números enlazan directo a WhatsApp (lo pidió la cliente el 16/12/2026)
+  const WA_COMPANEROS = {
+    denisse: "526861679955",    // Promotora Denisse Gil
+    francisco: "526861123210",  // Francisco Mendiola
+    valle: "526866500201"       // Oficina Valle · Luis Miguel
+  };
   const BASE_MSG = "Hola, vi su página y quiero información de equipos a crédito sin enganche.";
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -37,9 +40,16 @@
       const l = $('[data-wa-line]'); if (l) l.hidden = true;
     }
     $$('[data-tel]').forEach((a) => {
-      const n = { emma: TEL_EMMA, oficina: TEL_OFICINA, dennis: TEL_DENNIS, francisco: TEL_FRANCISCO, valle: TEL_VALLE }[a.dataset.tel];
+      const n = a.dataset.tel === 'emma' ? TEL_EMMA : TEL_OFICINA;
       if (!n) { a.hidden = true; return; }
       a.href = 'tel:+' + n;
+    });
+    $$('[data-wa-to]').forEach((a) => {
+      const n = WA_COMPANEROS[a.dataset.waTo];
+      if (!n) { a.hidden = true; return; }
+      a.href = `https://wa.me/${n}?text=${encodeURIComponent(BASE_MSG)}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
     });
     if (!TEL_OFICINA) { const l = $('[data-tel-line]'); if (l) l.hidden = true; }
   }

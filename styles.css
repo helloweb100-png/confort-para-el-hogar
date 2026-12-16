@@ -357,6 +357,7 @@ html.js .req-card:not(.in) .draw *{stroke-dashoffset:240}
 .band{margin-top:22px;border-radius:30px;background:linear-gradient(110deg,var(--azul),var(--royal));color:#fff;padding:30px 24px;display:grid;gap:18px;align-items:center;font-family:var(--f-t);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.9rem);line-height:1.2;letter-spacing:-.02em;box-shadow:0 24px 60px rgba(11,60,140,.3)}
 .band .btn{justify-self:start}
 .reqs .legal{margin-top:14px}
+.mk{color:var(--navy);font-weight:800}
 
 /* ---------- S7 promos ---------- */
 .promos{padding:90px 0 80px}
